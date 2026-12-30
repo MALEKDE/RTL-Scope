@@ -11,6 +11,13 @@ if root.exists():
     shutil.rmtree(root)
 install = root / 'opt/rtl-scope'
 shutil.copytree(source, install, symlinks=True)
+# Electron's archive can contain owner-only modes. Normalize the installed
+# tree for ordinary desktop users before dpkg changes its owner to root.
+for entry in [install, *install.rglob('*')]:
+    if entry.is_symlink():
+        continue
+    executable = entry.is_dir() or entry.stat().st_mode & 0o111
+    entry.chmod(0o755 if executable else 0o644)
 # Chromium requires this helper when the host restricts unprivileged user namespaces.
 # dpkg-deb sets ownership in the archive, never on the developer's local executable.
 (install / 'chrome-sandbox').chmod(0o4755)
