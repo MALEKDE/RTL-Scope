@@ -13,6 +13,6 @@
   },
   "devDependencies": {
     "@electron/packager": "latest",
-    "electron": "latest"
+    "electron": "45.8.3"
   }
 }

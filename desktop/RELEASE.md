@@ -2,10 +2,10 @@ RTL Scope now runs on Windows and Linux as well as macOS. All three editions sha
 
 ## Installation
 
-Install **Icarus Verilog** separately before generating diagrams. Use version 13 when possible. Open only RTL and project manifests you trust.
+On Windows and macOS, install **Icarus Verilog** separately before generating diagrams. Use version 13 when possible. Open only RTL and project manifests you trust.
 
 - **Windows x64** — Extract the full ZIP, put the directory containing iverilog.exe on PATH, then run RTLScope.exe. The app also checks C:\iverilog\bin.
-- **Linux x64** — Extract the tar.gz and run ./RTLScope from the extracted directory. Install iverilog from your distribution and use a graphical session with Chromium sandbox support.
+- **Ubuntu and Debian x64** — Run **sudo apt install ./RTLScope-Linux-x64.deb** from the download directory and open RTL Scope from your applications menu. The package depends on Icarus Verilog and installs Chromium’s sandbox helper under /opt/rtl-scope.
 - **Intel macOS 15+** — Extract the Mac ZIP, install Icarus with Homebrew and open RTLScope.app.
 
 Choose **Open Sample** for a first diagram. For your own design, choose **Open RTL**, select your source files, choose the top module and click **Generate**.

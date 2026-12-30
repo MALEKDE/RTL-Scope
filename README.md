@@ -6,12 +6,12 @@ RTL Scope is a local Verilog diagram viewer for Windows, Linux and macOS. The El
 
 ## Install
 
-[Download a release](https://github.com/MALEKDE/RTL-Scope/releases/latest). Extract the whole package before running it. Install Icarus Verilog separately and check that `iverilog -V` works. Version 13 is recommended.
+[Download a release](https://github.com/MALEKDE/RTL-Scope/releases/latest). On Windows and Mac, extract the full ZIP and install Icarus Verilog separately and check that `iverilog -V` works. Version 13 is recommended.
 
 | Platform | Package and setup |
 | --- | --- |
 | Windows x64 | Extract the Windows ZIP. Add the folder containing iverilog.exe to PATH and start RTLScope.exe. MSYS2 UCRT64 users can install mingw-w64-ucrt-x86_64-iverilog. |
-| Linux x64 | Install iverilog, GTK 3, NSS and ALSA libraries. Extract the Linux archive and run ./RTLScope from a graphical desktop with Chromium sandbox support. |
+| Ubuntu / Debian x64 | Run **sudo apt install ./RTLScope-Linux-x64.deb** in the download directory. This installs Icarus Verilog and the Chromium sandbox helper. Start RTL Scope from the applications menu. |
 | Intel macOS 15+ | Install icarus-verilog via Homebrew. Extract the macOS ZIP and open RTLScope.app. |
 
 Open only trusted projects. Build settings and includes are passed to the local compiler. For portable projects, keep the RTL alongside the manifest so paths can remain relative.
@@ -44,7 +44,7 @@ With Node.js 24, npm and Icarus Verilog installed, run these commands from the r
     npm start
     npm run package
 
-The unpacked desktop build is under dist/packages. Run python Tests/packaged.py with Python 3 to launch the packaged sample and archive the build. The Linux smoke test requires xvfb-run.
+The unpacked desktop build is under dist/packages. On Linux run python3 desktop/debian.py and install the resulting Debian package before testing. Run python Tests/packaged.py with Python 3 to launch the sample in the installed Linux app or the unpacked Windows app. The Linux smoke test requires xvfb-run.
 
 ### macOS
 
