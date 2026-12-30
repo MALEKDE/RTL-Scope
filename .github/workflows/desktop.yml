@@ -1,0 +1,87 @@
+name: Desktop packages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y iverilog xvfb libgtk-3-0t64 libnss3 libasound2t64
+      - if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-iverilog
+          release: false
+      - if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: cygpath -w /ucrt64/bin >> "$GITHUB_PATH"
+      - run: npm test
+      - run: npm install --no-audit --no-fund
+      - run: npm run package
+      - run: python Tests/packaged.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            dist/RTLScope-*.zip
+            dist/RTLScope-*.tar.gz
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install icarus-verilog
+      - run: |
+          ./build.sh /tmp/test.app
+          python3 Tests/check.py /tmp/test.app
+          python3 Tests/check-connectivity.py /tmp/test.app
+          python3 Tests/check-release-features.py /tmp/test.app
+          Tests/check-viewer.sh /tmp/test.app
+          RTL_SCOPE_TARGET=x86_64-apple-macos15.0 ./build.sh
+          codesign --verify --deep --strict RTLScope.app
+          ditto -c -k --norsrc --keepParent RTLScope.app RTLScope-macOS-Intel.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-Mac
+          path: RTLScope-macOS-Intel.zip
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Release desktop v'))
+    needs: [desktop, mac]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: archives
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version package.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd archives
+          sha256sum RTLScope-Windows-x64.zip RTLScope-Linux-x64.tar.gz RTLScope-macOS-Intel.zip > SHA256SUMS
+          gh release create "v$version" --target "$GITHUB_SHA" --latest \
+            --title "RTL Scope $version for Windows, Linux and macOS" \
+            --notes-file ../desktop/RELEASE.md RTLScope-* SHA256SUMS

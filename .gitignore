@@ -5,3 +5,5 @@
 *.vvp
 __pycache__/
 Tests/Fixtures/nnu_cpu/
+node_modules/
+dist/

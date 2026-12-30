@@ -5,8 +5,8 @@
   --ink:#0a0a09;--muted:#282721;--line:var(--ink);--control:var(--canvas);
   --hover:#ffec00;--accent:#ff3925;--focus:#0055bd;--selected:#ffec00;
   --warning:#8d3900;--error:#b31808;
-  --display:Impact,"Helvetica Neue Condensed Black","Arial Narrow",sans-serif;
-  font:13px -apple-system,sans-serif;background:var(--canvas);color:var(--ink)
+  --display:Impact,"Helvetica Neue Condensed Black","Arial Narrow","DejaVu Sans Condensed",sans-serif;
+  font:13px -apple-system,system-ui,sans-serif;background:var(--canvas);color:var(--ink)
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
@@ -109,4 +109,8 @@ mark{background:var(--selected);color:black}
 }
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto;transition:none;animation:none}
+}
+
+@supports not (-webkit-touch-callout:none){
+  h1,h2,h3,summary,button,nav label,header label{font-weight:800}
 }

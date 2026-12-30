@@ -2,7 +2,19 @@
 
 <img src="Assets/AppIcon.png" width="112" alt="RTL Scope app icon">
 
-RTL Scope is a local macOS viewer for Verilog module hierarchy and connectivity. The packaged build targets Intel macOS 15 and uses the Icarus Verilog installation under the standard Homebrew prefixes.
+RTL Scope is a local Verilog diagram viewer for Windows, Linux and macOS. The Electron desktop host and native Mac app share the same diagram, tracing and waveform interface.
+
+## Install
+
+[Download a release](https://github.com/MALEKDE/RTL-Scope/releases/latest). Extract the whole package before running it. Install Icarus Verilog separately and check that `iverilog -V` works. Version 13 is recommended.
+
+| Platform | Package and setup |
+| --- | --- |
+| Windows x64 | Extract the Windows ZIP. Add the folder containing iverilog.exe to PATH and start RTLScope.exe. MSYS2 UCRT64 users can install mingw-w64-ucrt-x86_64-iverilog. |
+| Linux x64 | Install iverilog, GTK 3, NSS and ALSA libraries. Extract the Linux archive and run ./RTLScope from a graphical desktop with Chromium sandbox support. |
+| Intel macOS 15+ | Install icarus-verilog via Homebrew. Extract the macOS ZIP and open RTLScope.app. |
+
+Open only trusted projects. Build settings and includes are passed to the local compiler. For portable projects, keep the RTL alongside the manifest so paths can remain relative.
 
 ## Use it
 
@@ -11,7 +23,7 @@ RTL Scope is a local macOS viewer for Verilog module hierarchy and connectivity.
 3. Drag the canvas to pan, scroll to zoom around the mouse pointer, and click **Fit** to center the full diagram. Click a wire to highlight the net and show its endpoints. Each shared net uses a trunk and marked junctions, with arrows at destination pins. Click a block to drill down. Enable **Internal logic** to include the compiler-reported operations, such as muxes and adders, in the same diagram.
 4. Click **Add…** or **Manage files…** to manage the source list. Click a source filename to preview it, or save settings with **Save Project…**.
 5. Use **Import VCD…** to index recorded transitions in chunks. Inspect a port, choose the correct recording if the name is ambiguous, and step between transitions. Turn on **Show values on wires** to see recorded values at the selected tick.
-6. Command-click a block or wire to open its source declaration. **Source** opens the current module or selected signal. Use **Export…** for vector SVG or raster PNG/PDF.
+6. Ctrl-click (Command-click on Mac) a block or wire to open its source declaration. **Source** opens the current module or selected signal. Use **Export…** for vector SVG or raster PNG/PDF.
 
 Project manifests store build settings and source paths relative to the saved manifest where possible. They reference the RTL files instead of embedding them. RTL and VCD files remain local and are opened read-only.
 
@@ -22,6 +34,19 @@ Choose **Export… → Connectivity JSON** for a deterministic, layout-independe
 Dashed warning blocks or highlighted port markers signal uncertainty. Click the warning counter for details. Missing structural evidence can result from an unconnected net, virtual Icarus pins, or a procedural construct outside the parser. The Connectivity JSON is also available through `--connectivity-project path/to/design.rtlscope`.
 
 ## Build and verify
+
+### Windows and Linux
+
+With Node.js 24, npm and Icarus Verilog installed, run these commands from the repository root.
+
+    npm install
+    npm test
+    npm start
+    npm run package
+
+The unpacked desktop build is under dist/packages. Run python Tests/packaged.py with Python 3 to launch the packaged sample and archive the build. The Linux smoke test requires xvfb-run.
+
+### macOS
 
 With Xcode Command Line Tools and Icarus Verilog installed:
 
@@ -39,7 +64,7 @@ The tests exercise valid and invalid projects, parameterized ports, multi-file e
 
 - This release reads the Icarus textual netlist. It shows available structural operations and shared nets. Procedural registers, recognized state machines, full bit-equivalence tracking, and synthesized cell views require an additional backend. Adapter traces show related nets, including neighboring inputs of a concatenation.
 - VCD import indexes values in chunks. Memory use depends on the number of transitions. The picker lists the first 2,000 names, and matching ports can select signals outside that initial list.
-- The package is ad-hoc signed and tested on Intel. Apple Silicon, Developer ID notarization, and redistribution with a bundled compiler remain to be verified.
+- The Mac package is ad-hoc signed and tested on Intel. The Windows package is unsigned. Apple Silicon, Developer ID notarization, and redistribution with a bundled compiler remain to be verified.
 - See ROADMAP.md for the production qualification plan.
 
 ## Student usability check

@@ -1,6 +1,14 @@
 const optionFields = ['includes', 'defines', 'parameters'];
 const byId = id => document.getElementById(id);
-const post = (action, fields = {}) => window.webkit.messageHandlers.native.postMessage({action, ...fields});
+const post = (action, fields = {}) => {
+  const message = {action,...fields};
+  if (window.rtlDesktop) window.rtlDesktop.post(message);
+  else window.webkit.messageHandlers.native.postMessage(message);
+};
+if (window.rtlDesktop) {
+  byId('open').title = 'Open RTL (Ctrl+O) or use File → Open Folder';
+  byId('build').title = 'Generate diagram (Ctrl+Enter)';
+}
 const canvas = byId('canvas');
 const diagramCamera = createDiagramCamera(canvas, byId('scale'));
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -380,7 +388,7 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
         'stroke-width':4,'paint-order':'stroke','font-size':10,'pointer-events':'none'},group);
     }
     group.onclick = event => {
-      if (event?.metaKey) post('sourceLocation',{module:scope.type,signal:route.name});
+      if (event?.metaKey || event?.ctrlKey) post('sourceLocation',{module:scope.type,signal:route.name});
       else highlight(route.id);
     };
   }
@@ -397,7 +405,7 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
         target.style.cursor = 'pointer';
         target.setAttribute('data-interactive', 'block');
         target.onclick = event => {
-          if (event?.metaKey) post('sourceLocation',{module:node.child.type});
+          if (event?.metaKey || event?.ctrlKey) post('sourceLocation',{module:node.child.type});
           else renderAndFit(instanceIndex.get(node.child.path));
         };
       }
@@ -555,7 +563,7 @@ byId('search').onkeydown = event => {
 };
 byId('build').onclick = () => !busy && post('build', {top:byId('top').value, options:buildOptions()});
 document.addEventListener('keydown', event => {
-  if (!event.metaKey || document.querySelector('dialog[open]')) return;
+  if (!(event.metaKey || event.ctrlKey) || document.querySelector('dialog[open]')) return;
   if (event.key === 'f' && !byId('search').disabled) {
     event.preventDefault();
     showSidebar(true);
