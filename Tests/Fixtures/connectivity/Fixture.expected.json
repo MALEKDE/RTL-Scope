@@ -1,0 +1,703 @@
+{
+  "schemaVersion" : 1,
+  "scopes" : [
+    {
+      "constructs" : [
+        {
+          "compilerName" : "_ivl_0",
+          "id" : "Fixture.__rtl_scope_cell_1",
+          "kind" : "Slice [7:2]"
+        },
+        {
+          "compilerName" : "_ivl_2",
+          "id" : "Fixture.__rtl_scope_cell_2",
+          "kind" : "2'd2"
+        },
+        {
+          "compilerName" : "_ivl_1",
+          "id" : "Fixture.__rtl_scope_cell_4",
+          "kind" : "Slice [5:0]"
+        },
+        {
+          "compilerName" : "_ivl_2",
+          "id" : "Fixture.__rtl_scope_cell_5",
+          "kind" : "2'd1"
+        }
+      ],
+      "mappings" : [
+        {
+          "from" : "Fixture.data",
+          "fromOffsets" : {
+            "left" : 7,
+            "right" : 2
+          },
+          "kind" : "Slice [7:2]",
+          "operation" : "Fixture.__rtl_scope_cell_1",
+          "to" : "Fixture.__rtl_scope_cell_1.pin0",
+          "toOffsets" : {
+            "left" : 5,
+            "right" : 0
+          }
+        },
+        {
+          "from" : "Fixture.data",
+          "fromOffsets" : {
+            "left" : 5,
+            "right" : 0
+          },
+          "kind" : "Slice [5:0]",
+          "operation" : "Fixture.__rtl_scope_cell_4",
+          "to" : "Fixture.__rtl_scope_cell_4.pin0",
+          "toOffsets" : {
+            "left" : 5,
+            "right" : 0
+          }
+        }
+      ],
+      "nets" : [
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.__rtl_scope_cell_1.pin0",
+              "range" : {
+                "left" : 5,
+                "right" : 0
+              },
+              "width" : 6
+            }
+          ],
+          "id" : "Fixture.__rtl_scope_cell_1.pin0",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[0].first_lane.u.data",
+              "range" : {
+                "left" : 2,
+                "right" : 7
+              },
+              "width" : 6
+            }
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.__rtl_scope_cell_2.pin0",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Fixture.__rtl_scope_cell_2.pin0",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[0].first_lane.u.constants",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.__rtl_scope_cell_4.pin0",
+              "range" : {
+                "left" : 5,
+                "right" : 0
+              },
+              "width" : 6
+            }
+          ],
+          "id" : "Fixture.__rtl_scope_cell_4.pin0",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[1].second_lane.u.data",
+              "range" : {
+                "left" : 2,
+                "right" : 7
+              },
+              "width" : 6
+            }
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.__rtl_scope_cell_5.pin0",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Fixture.__rtl_scope_cell_5.pin0",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[1].second_lane.u.constants",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.data"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.data",
+              "range" : {
+                "left" : 9,
+                "right" : 0
+              },
+              "width" : 10
+            }
+          ],
+          "id" : "Fixture.data",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.__rtl_scope_cell_1.pin1",
+              "range" : {
+                "left" : 9,
+                "right" : 0
+              },
+              "width" : 10
+            },
+            {
+              "direction" : "input",
+              "id" : "Fixture.__rtl_scope_cell_4.pin1",
+              "range" : {
+                "left" : 9,
+                "right" : 0
+              },
+              "width" : 10
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.first"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.lanes[0].first_lane.u.result",
+              "range" : {
+                "left" : 7,
+                "right" : 0
+              },
+              "width" : 8
+            }
+          ],
+          "id" : "Fixture.first",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.first",
+              "range" : {
+                "left" : 7,
+                "right" : 0
+              },
+              "width" : 8
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.io"
+          ],
+          "bidirectional" : [
+            {
+              "direction" : "inout",
+              "id" : "Fixture.io",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            },
+            {
+              "direction" : "inout",
+              "id" : "Fixture.lanes[0].first_lane.u.io",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            },
+            {
+              "direction" : "inout",
+              "id" : "Fixture.lanes[1].second_lane.u.io",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "drivers" : [
+
+          ],
+          "id" : "Fixture.io",
+          "issues" : [
+
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.second"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.lanes[1].second_lane.u.result",
+              "range" : {
+                "left" : 7,
+                "right" : 0
+              },
+              "width" : 8
+            }
+          ],
+          "id" : "Fixture.second",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.second",
+              "range" : {
+                "left" : 7,
+                "right" : 0
+              },
+              "width" : 8
+            }
+          ]
+        }
+      ],
+      "scope" : "Fixture",
+      "warnings" : [
+
+      ]
+    },
+    {
+      "constructs" : [
+        {
+          "compilerName" : "_ivl_1",
+          "id" : "Fixture.lanes[0].first_lane.u.__rtl_scope_cell_0",
+          "kind" : "Concatenate"
+        }
+      ],
+      "mappings" : [
+        {
+          "from" : "Fixture.lanes[0].first_lane.u.data",
+          "fromOffsets" : {
+            "left" : 5,
+            "right" : 0
+          },
+          "kind" : "Concatenate",
+          "operation" : "Fixture.lanes[0].first_lane.u.__rtl_scope_cell_0",
+          "to" : "Fixture.lanes[0].first_lane.u.result",
+          "toOffsets" : {
+            "left" : 5,
+            "right" : 0
+          }
+        },
+        {
+          "from" : "Fixture.lanes[0].first_lane.u.constants",
+          "fromOffsets" : {
+            "left" : 1,
+            "right" : 0
+          },
+          "kind" : "Concatenate",
+          "operation" : "Fixture.lanes[0].first_lane.u.__rtl_scope_cell_0",
+          "to" : "Fixture.lanes[0].first_lane.u.result",
+          "toOffsets" : {
+            "left" : 7,
+            "right" : 6
+          }
+        }
+      ],
+      "nets" : [
+        {
+          "aliases" : [
+            "Fixture.lanes[0].first_lane.u.constants"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[0].first_lane.u.constants",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Fixture.lanes[0].first_lane.u.constants",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[0].first_lane.u.__rtl_scope_cell_0.pin2",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.lanes[0].first_lane.u.data"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[0].first_lane.u.data",
+              "range" : {
+                "left" : 2,
+                "right" : 7
+              },
+              "width" : 6
+            }
+          ],
+          "id" : "Fixture.lanes[0].first_lane.u.data",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[0].first_lane.u.__rtl_scope_cell_0.pin1",
+              "range" : {
+                "left" : 5,
+                "right" : 0
+              },
+              "width" : 6
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.lanes[0].first_lane.u.io"
+          ],
+          "bidirectional" : [
+            {
+              "direction" : "inout",
+              "id" : "Fixture.lanes[0].first_lane.u.io",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "drivers" : [
+
+          ],
+          "id" : "Fixture.lanes[0].first_lane.u.io",
+          "issues" : [
+
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.lanes[0].first_lane.u.result"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.lanes[0].first_lane.u.__rtl_scope_cell_0.pin0",
+              "range" : {
+                "left" : 7,
+                "right" : 0
+              },
+              "width" : 8
+            }
+          ],
+          "id" : "Fixture.lanes[0].first_lane.u.result",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.lanes[0].first_lane.u.result",
+              "range" : {
+                "left" : 7,
+                "right" : 0
+              },
+              "width" : 8
+            }
+          ]
+        }
+      ],
+      "scope" : "Fixture.lanes[0].first_lane.u",
+      "warnings" : [
+
+      ]
+    },
+    {
+      "constructs" : [
+        {
+          "compilerName" : "_ivl_1",
+          "id" : "Fixture.lanes[1].second_lane.u.__rtl_scope_cell_3",
+          "kind" : "Concatenate"
+        }
+      ],
+      "mappings" : [
+        {
+          "from" : "Fixture.lanes[1].second_lane.u.data",
+          "fromOffsets" : {
+            "left" : 5,
+            "right" : 0
+          },
+          "kind" : "Concatenate",
+          "operation" : "Fixture.lanes[1].second_lane.u.__rtl_scope_cell_3",
+          "to" : "Fixture.lanes[1].second_lane.u.result",
+          "toOffsets" : {
+            "left" : 5,
+            "right" : 0
+          }
+        },
+        {
+          "from" : "Fixture.lanes[1].second_lane.u.constants",
+          "fromOffsets" : {
+            "left" : 1,
+            "right" : 0
+          },
+          "kind" : "Concatenate",
+          "operation" : "Fixture.lanes[1].second_lane.u.__rtl_scope_cell_3",
+          "to" : "Fixture.lanes[1].second_lane.u.result",
+          "toOffsets" : {
+            "left" : 7,
+            "right" : 6
+          }
+        }
+      ],
+      "nets" : [
+        {
+          "aliases" : [
+            "Fixture.lanes[1].second_lane.u.constants"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[1].second_lane.u.constants",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Fixture.lanes[1].second_lane.u.constants",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[1].second_lane.u.__rtl_scope_cell_3.pin2",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.lanes[1].second_lane.u.data"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[1].second_lane.u.data",
+              "range" : {
+                "left" : 2,
+                "right" : 7
+              },
+              "width" : 6
+            }
+          ],
+          "id" : "Fixture.lanes[1].second_lane.u.data",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Fixture.lanes[1].second_lane.u.__rtl_scope_cell_3.pin1",
+              "range" : {
+                "left" : 5,
+                "right" : 0
+              },
+              "width" : 6
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.lanes[1].second_lane.u.io"
+          ],
+          "bidirectional" : [
+            {
+              "direction" : "inout",
+              "id" : "Fixture.lanes[1].second_lane.u.io",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "drivers" : [
+
+          ],
+          "id" : "Fixture.lanes[1].second_lane.u.io",
+          "issues" : [
+
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+            "Fixture.lanes[1].second_lane.u.result"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.lanes[1].second_lane.u.__rtl_scope_cell_3.pin0",
+              "range" : {
+                "left" : 7,
+                "right" : 0
+              },
+              "width" : 8
+            }
+          ],
+          "id" : "Fixture.lanes[1].second_lane.u.result",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "output",
+              "id" : "Fixture.lanes[1].second_lane.u.result",
+              "range" : {
+                "left" : 7,
+                "right" : 0
+              },
+              "width" : 8
+            }
+          ]
+        }
+      ],
+      "scope" : "Fixture.lanes[1].second_lane.u",
+      "warnings" : [
+
+      ]
+    }
+  ],
+  "top" : "Fixture"
+}

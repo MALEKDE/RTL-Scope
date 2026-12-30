@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "sources": ["Control.v"],
+  "top": "Control",
+  "options": {"includes": [], "defines": [], "parameters": []}
+}

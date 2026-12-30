@@ -1,0 +1,13 @@
+name: RTL Scope regression
+on: [push, pull_request]
+jobs:
+  connectivity:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install icarus-verilog
+      - run: ./build.sh /tmp/RTLScope.app
+      - run: python3 Tests/check.py /tmp/RTLScope.app
+      - run: python3 Tests/check-connectivity.py /tmp/RTLScope.app
+      - run: python3 Tests/check-release-features.py /tmp/RTLScope.app
+      - run: Tests/check-viewer.sh /tmp/RTLScope.app

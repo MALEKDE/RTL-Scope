@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RTL Scope</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header>
+  <h1>RTL Scope</h1>
+  <button id="open">Open RTL…</button><button id="sample">Sample</button>
+  <button id="openProject">Open Project…</button><button id="saveProject" disabled>Save Project…</button>
+  <span class="spacer"></span>
+  <label for="top">Top module</label><select id="top" disabled></select>
+  <button class="primary" id="build" disabled>Generate</button>
+  <button id="export" disabled>Export…</button>
+</header>
+<main>
+  <aside><h2>Hierarchy</h2><input type="search" id="search" placeholder="Find an instance" aria-label="Find an instance"><button id="settings">Build settings</button><button id="theme" aria-label="Toggle light and dark mode">Theme</button><div id="tree"></div><h2>Waveform</h2><button id="waveLoad">Import VCD…</button><button id="waveOpen" disabled>Inspect</button><label class="logic-switch"><input id="wireValues" type="checkbox" disabled> Show values on wires</label><h2>Source files</h2><button id="addSource">Add…</button><button id="editSources" disabled>Order / remove</button><ul id="files"></ul></aside>
+  <section><nav><button id="up" disabled title="Parent module">↑</button><span id="path" aria-label="Module breadcrumbs">Diagram</span><span class="spacer"></span><label class="logic-switch" title="Include compiler-reported operators inside a module"><input id="internalLogic" type="checkbox"> Internal logic</label><label class="logic-switch" title="Hide clock and reset wires"><input id="hideTiming" type="checkbox"> Hide clock/reset</label><button id="openSource" disabled title="Open the selected wire declaration or the current module source">Source</button><button id="isolate" disabled aria-pressed="false">Isolate path</button><button id="warnings" disabled>Warnings</button><button id="fit" title="Fit diagram to window">Fit</button><button id="minus" title="Zoom out">−</button><button id="scale" title="Reset zoom">100%</button><button id="plus" title="Zoom in">+</button></nav>
+  <div id="canvas"></div></section>
+</main>
+<footer id="status">Open Verilog files or load the bundled sample.</footer>
+<dialog id="buildSettings">
+  <form method="dialog">
+    <h3>Build settings</h3>
+    <label>Include directories <textarea id="includes" placeholder="One absolute directory per line"></textarea></label>
+    <label>Defines <textarea id="defines" placeholder="NAME or NAME=value, one per line"></textarea></label>
+    <label>Top-module parameters <textarea id="parameters" placeholder="NAME=value, one per line"></textarea></label>
+    <button class="primary">Done</button>
+  </form>
+</dialog>
+<dialog id="sourcePreview">
+  <form method="dialog"><button>Close</button></form>
+  <h3 id="sourceTitle"></h3><pre id="sourceCode"></pre>
+</dialog>
+<dialog id="sourceOrder">
+  <form method="dialog"><button>Cancel</button></form>
+  <h3>Source order</h3><ol id="sourceOrderList"></ol>
+  <button id="applySourceOrder" class="primary">Apply</button>
+</dialog>
+<dialog id="signalInspector">
+  <form method="dialog"><button>Close</button></form><h3 id="signalTitle"></h3><button id="inspectWave">Inspect VCD value</button>
+  <label id="traceRangeLabel">Bit or range <input id="traceRange" placeholder="Example: 15:11"></label>
+  <button id="traceBits">Trace bits</button><p id="traceError" role="status"></p>
+  <pre id="signalDetails"></pre>
+</dialog>
+<dialog id="waveDialog">
+  <form method="dialog"><button>Close</button></form>
+  <h3 id="waveName"></h3>
+  <label>Signal <select id="waveSignal"></select></label>
+  <label>Time <input id="waveTick" type="range" min="0" step="1"></label>
+  <button id="wavePrevious">Previous transition</button><button id="waveNext">Next transition</button>
+  <p id="waveSummary"></p><pre id="waveLog"></pre>
+</dialog>
+<dialog id="warningDialog">
+  <form method="dialog"><button>Close</button></form>
+  <h3 id="warningTitle">Connectivity warnings</h3>
+  <ul id="warningList"></ul>
+</dialog>
+<dialog id="waveMatchDialog">
+  <form method="dialog"><button>Cancel</button></form>
+  <h3 id="waveMatchTitle"></h3>
+  <label>Recorded signal <select id="waveMatch"></select></label>
+  <button id="chooseWaveMatch">Use this signal</button>
+</dialog>
+<dialog id="exportDialog">
+  <form method="dialog"><button>Cancel</button></form>
+  <h3>Export diagram</h3>
+  <button id="exportSVG">SVG</button><button id="exportPNG">PNG</button><button id="exportPDF">PDF</button>
+  <button id="exportConnectivity">Connectivity JSON</button>
+</dialog>
+<script src="layout.js"></script><script src="layout-worker.js"></script><script src="bit-trace.js"></script><script src="camera.js"></script><script src="viewer.js"></script><script src="waveform.js"></script>
+</body>
+</html>

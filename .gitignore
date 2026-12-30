@@ -1,0 +1,7 @@
+.DS_Store
+*.app/
+*.zip
+*.vcd
+*.vvp
+__pycache__/
+Tests/Fixtures/nnu_cpu/

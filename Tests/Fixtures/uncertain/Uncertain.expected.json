@@ -1,0 +1,841 @@
+{
+  "schemaVersion" : 1,
+  "scopes" : [
+    {
+      "constructs" : [
+        {
+          "id" : "Uncertain.__rtl_process_0",
+          "issue" : "procedural-connectivity",
+          "kind" : "always"
+        },
+        {
+          "compilerName" : "_ivl_1",
+          "id" : "Uncertain.__rtl_scope_cell_0",
+          "kind" : "Slice [1:0]"
+        },
+        {
+          "compilerName" : "_ivl_4",
+          "id" : "Uncertain.__rtl_scope_cell_1",
+          "kind" : "Slice [3:2]"
+        },
+        {
+          "compilerName" : "_ivl_7",
+          "id" : "Uncertain.__rtl_scope_cell_2",
+          "issue" : "unsupported-operation",
+          "kind" : "NetArrayDq"
+        },
+        {
+          "compilerName" : "_ivl_8",
+          "id" : "Uncertain.__rtl_scope_cell_3",
+          "kind" : "Slice [0:0]"
+        },
+        {
+          "compilerName" : "_ivl_11",
+          "id" : "Uncertain.__rtl_scope_cell_4",
+          "kind" : "Concatenate"
+        },
+        {
+          "compilerName" : "_ivl_12",
+          "id" : "Uncertain.__rtl_scope_cell_5",
+          "kind" : "2'd0"
+        },
+        {
+          "compilerName" : "_ivl_14",
+          "id" : "Uncertain.__rtl_scope_cell_6",
+          "kind" : "Slice [1:1]"
+        },
+        {
+          "compilerName" : "_ivl_16",
+          "id" : "Uncertain.__rtl_scope_cell_7",
+          "kind" : "Slice [0:0]"
+        },
+        {
+          "compilerName" : "Unparsed construct",
+          "id" : "Uncertain.__rtl_scope_cell_8",
+          "issue" : "unsupported-operation",
+          "kind" : "tran bridge<0.0> island <address> delay=(0,0,0)"
+        }
+      ],
+      "mappings" : [
+        {
+          "from" : "Uncertain.data",
+          "fromOffsets" : {
+            "left" : 1,
+            "right" : 0
+          },
+          "kind" : "Slice [1:0]",
+          "operation" : "Uncertain.__rtl_scope_cell_0",
+          "to" : "Uncertain.__rtl_scope_cell_0.pin0",
+          "toOffsets" : {
+            "left" : 1,
+            "right" : 0
+          }
+        },
+        {
+          "from" : "Uncertain.data",
+          "fromOffsets" : {
+            "left" : 3,
+            "right" : 2
+          },
+          "kind" : "Slice [3:2]",
+          "operation" : "Uncertain.__rtl_scope_cell_1",
+          "to" : "Uncertain.__rtl_scope_cell_1.pin0",
+          "toOffsets" : {
+            "left" : 1,
+            "right" : 0
+          }
+        },
+        {
+          "from" : "Uncertain.index",
+          "fromOffsets" : {
+            "left" : 0,
+            "right" : 0
+          },
+          "kind" : "Slice [0:0]",
+          "operation" : "Uncertain.__rtl_scope_cell_3",
+          "to" : "Uncertain.__rtl_scope_cell_3.pin0",
+          "toOffsets" : {
+            "left" : 0,
+            "right" : 0
+          }
+        },
+        {
+          "from" : "Uncertain.__rtl_scope_cell_3.pin0",
+          "fromOffsets" : {
+            "left" : 0,
+            "right" : 0
+          },
+          "kind" : "Concatenate",
+          "operation" : "Uncertain.__rtl_scope_cell_4",
+          "to" : "Uncertain.__rtl_scope_cell_2.pin1",
+          "toOffsets" : {
+            "left" : 0,
+            "right" : 0
+          }
+        },
+        {
+          "from" : "Uncertain.__rtl_scope_cell_4.pin2",
+          "fromOffsets" : {
+            "left" : 1,
+            "right" : 0
+          },
+          "kind" : "Concatenate",
+          "operation" : "Uncertain.__rtl_scope_cell_4",
+          "to" : "Uncertain.__rtl_scope_cell_2.pin1",
+          "toOffsets" : {
+            "left" : 2,
+            "right" : 1
+          }
+        },
+        {
+          "from" : "Uncertain.index",
+          "fromOffsets" : {
+            "left" : 1,
+            "right" : 1
+          },
+          "kind" : "Slice [1:1]",
+          "operation" : "Uncertain.__rtl_scope_cell_6",
+          "to" : "Uncertain.__rtl_scope_cell_6.pin0",
+          "toOffsets" : {
+            "left" : 0,
+            "right" : 0
+          }
+        },
+        {
+          "from" : "Uncertain.__rtl_scope_cell_2.pin0",
+          "fromOffsets" : {
+            "left" : 0,
+            "right" : 0
+          },
+          "kind" : "Slice [0:0]",
+          "operation" : "Uncertain.__rtl_scope_cell_7",
+          "to" : "Uncertain.chosen",
+          "toOffsets" : {
+            "left" : 0,
+            "right" : 0
+          }
+        }
+      ],
+      "nets" : [
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.__rtl_scope_cell_0.pin0",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Uncertain.__rtl_scope_cell_0.pin0",
+          "issues" : [
+            "load-not-observed"
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.__rtl_scope_cell_1.pin0",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Uncertain.__rtl_scope_cell_1.pin0",
+          "issues" : [
+            "load-not-observed"
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.__rtl_scope_cell_2.pin0",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Uncertain.__rtl_scope_cell_2.pin0",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.__rtl_scope_cell_7.pin1",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.__rtl_scope_cell_4.pin0",
+              "range" : {
+                "left" : 2,
+                "right" : 0
+              },
+              "width" : 3
+            }
+          ],
+          "id" : "Uncertain.__rtl_scope_cell_2.pin1",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.__rtl_scope_cell_2.pin1",
+              "range" : {
+                "left" : 2,
+                "right" : 0
+              },
+              "width" : 3
+            }
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.__rtl_scope_cell_3.pin0",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "id" : "Uncertain.__rtl_scope_cell_3.pin0",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.__rtl_scope_cell_4.pin1",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.__rtl_scope_cell_5.pin0",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Uncertain.__rtl_scope_cell_4.pin2",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.__rtl_scope_cell_4.pin2",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.__rtl_scope_cell_6.pin0",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "id" : "Uncertain.__rtl_scope_cell_6.pin0",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.__rtl_scope_cell_7.pin2",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.a"
+          ],
+          "bidirectional" : [
+            {
+              "direction" : "inout",
+              "id" : "Uncertain.__rtl_scope_cell_8.pin0",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            },
+            {
+              "direction" : "inout",
+              "id" : "Uncertain.a",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "drivers" : [
+
+          ],
+          "id" : "Uncertain.a",
+          "issues" : [
+
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.array_port[0:1]"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.array_port[0:1]",
+              "issue" : "unsupported-port-shape",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Uncertain.array_port[0:1]",
+          "issues" : [
+            "unsupported-port-shape"
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.b"
+          ],
+          "bidirectional" : [
+            {
+              "direction" : "inout",
+              "id" : "Uncertain.__rtl_scope_cell_8.pin1",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            },
+            {
+              "direction" : "inout",
+              "id" : "Uncertain.b",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "drivers" : [
+
+          ],
+          "id" : "Uncertain.b",
+          "issues" : [
+
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.chosen"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.__rtl_scope_cell_7.pin0",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "id" : "Uncertain.chosen",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.chosen",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.clk"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.clk",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "id" : "Uncertain.clk",
+          "issues" : [
+            "load-not-observed"
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.data"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.data",
+              "range" : {
+                "left" : 3,
+                "right" : 0
+              },
+              "width" : 4
+            }
+          ],
+          "id" : "Uncertain.data",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.__rtl_scope_cell_0.pin1",
+              "range" : {
+                "left" : 3,
+                "right" : 0
+              },
+              "width" : 4
+            },
+            {
+              "direction" : "input",
+              "id" : "Uncertain.__rtl_scope_cell_1.pin1",
+              "range" : {
+                "left" : 3,
+                "right" : 0
+              },
+              "width" : 4
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.index"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.index",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ],
+          "id" : "Uncertain.index",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.__rtl_scope_cell_3.pin1",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            },
+            {
+              "direction" : "input",
+              "id" : "Uncertain.__rtl_scope_cell_6.pin1",
+              "range" : {
+                "left" : 1,
+                "right" : 0
+              },
+              "width" : 2
+            }
+          ]
+        },
+        {
+          "aliases" : [
+
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+
+          ],
+          "id" : "Uncertain.leaf.absent",
+          "issues" : [
+            "unattached-port"
+          ],
+          "loads" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.leaf.absent",
+              "issue" : "unattached-port",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.stored"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+
+          ],
+          "id" : "Uncertain.stored",
+          "issues" : [
+            "virtual-port"
+          ],
+          "loads" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.stored",
+              "issue" : "virtual-port",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.undriven"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.leaf.undriven",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "id" : "Uncertain.undriven",
+          "issues" : [
+
+          ],
+          "loads" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.undriven",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ]
+        }
+      ],
+      "scope" : "Uncertain",
+      "warnings" : [
+        {
+          "code" : "procedural-connectivity",
+          "message" : "always process is present. Its internal assignments are outside the structural net model.",
+          "target" : "Uncertain.__rtl_process_0"
+        },
+        {
+          "code" : "load-not-observed",
+          "message" : "No structural load was observed in this scope.",
+          "target" : "Uncertain.__rtl_scope_cell_0.pin0"
+        },
+        {
+          "code" : "load-not-observed",
+          "message" : "No structural load was observed in this scope.",
+          "target" : "Uncertain.__rtl_scope_cell_1.pin0"
+        },
+        {
+          "code" : "unsupported-operation",
+          "message" : "NetArrayDq has incomplete structural information.",
+          "target" : "Uncertain.__rtl_scope_cell_2"
+        },
+        {
+          "code" : "unsupported-operation",
+          "message" : "tran bridge<0.0> island <address> delay=(0,0,0) has incomplete structural information.",
+          "target" : "Uncertain.__rtl_scope_cell_8"
+        },
+        {
+          "code" : "unsupported-port-shape",
+          "message" : "The port layout could not be represented as one packed vector.",
+          "target" : "Uncertain.array_port[0:1]"
+        },
+        {
+          "code" : "load-not-observed",
+          "message" : "No structural load was observed in this scope.",
+          "target" : "Uncertain.clk"
+        },
+        {
+          "code" : "unattached-port",
+          "message" : "Icarus reports no attached nexus.",
+          "target" : "Uncertain.leaf.absent"
+        },
+        {
+          "code" : "virtual-port",
+          "message" : "Icarus reports a virtual pin. Its connections may be procedural.",
+          "target" : "Uncertain.stored"
+        }
+      ]
+    },
+    {
+      "constructs" : [
+
+      ],
+      "mappings" : [
+
+      ],
+      "nets" : [
+        {
+          "aliases" : [
+            "Uncertain.leaf.absent"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+            {
+              "direction" : "input",
+              "id" : "Uncertain.leaf.absent",
+              "issue" : "unattached-port",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ],
+          "id" : "Uncertain.leaf.absent",
+          "issues" : [
+            "unattached-port"
+          ],
+          "loads" : [
+
+          ]
+        },
+        {
+          "aliases" : [
+            "Uncertain.leaf.undriven"
+          ],
+          "bidirectional" : [
+
+          ],
+          "drivers" : [
+
+          ],
+          "id" : "Uncertain.leaf.undriven",
+          "issues" : [
+            "driver-not-observed"
+          ],
+          "loads" : [
+            {
+              "direction" : "output",
+              "id" : "Uncertain.leaf.undriven",
+              "range" : {
+                "left" : 0,
+                "right" : 0
+              },
+              "width" : 1
+            }
+          ]
+        }
+      ],
+      "scope" : "Uncertain.leaf",
+      "warnings" : [
+        {
+          "code" : "unattached-port",
+          "message" : "Icarus reports no attached nexus.",
+          "target" : "Uncertain.leaf.absent"
+        },
+        {
+          "code" : "driver-not-observed",
+          "message" : "No structural driver was observed in this scope.",
+          "target" : "Uncertain.leaf.undriven"
+        }
+      ]
+    }
+  ],
+  "top" : "Uncertain"
+}
