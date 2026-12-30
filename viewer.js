@@ -74,12 +74,18 @@ function svgElement(tag, attributes, container, value) {
   return node;
 }
 
+function enableDiagramControls(enabled) {
+  for (const id of ['fit', 'minus', 'scale', 'plus', 'search']) byId(id).disabled = !enabled;
+}
+
 function empty(title, detail, diagnostic) {
+  enableDiagramControls(false);
   diagramCamera.clear();
   updateWaveLabels = undefined;
   canvas.replaceChildren();
   const panel = document.createElement('div');
   panel.className = 'empty';
+  if (diagnostic) panel.setAttribute('role', 'alert');
   const heading = document.createElement('h3');
   heading.textContent = title;
   const description = document.createElement(diagnostic ? 'pre' : 'p');
@@ -91,6 +97,7 @@ function empty(title, detail, diagnostic) {
 function projectFiles(project) {
   renderSequence++;
   sources = project.files;
+  byId('search').value = '';
   byId("editSources").disabled = !sources.length;
   scopes = [];
   connectivity.clear();
@@ -108,6 +115,7 @@ function projectFiles(project) {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.textContent = name;
+    button.title = name;
     button.onclick = () => post('source', {index: String(index)});
     item.append(button);
     return item;
@@ -119,12 +127,15 @@ function projectFiles(project) {
   byId('up').disabled = byId('export').disabled = true;
   byId('path').textContent = 'Diagram';
   setBusy(false);
-  empty('Choose a top module', 'Select your design’s top module, then click Generate.');
-  status(project.modules.length ? project.files.length + ' source file(s) loaded' : 'No module declarations found.');
+  if (project.modules.length) empty('Choose a top module', 'Click Generate to draw its hierarchy and wiring.');
+  else empty('No modules found', 'Add a Verilog file with a module declaration.', true);
+  status(project.modules.length ? project.files.length + (project.files.length === 1 ? ' source file' : ' source files') : 'No module declarations found.');
 }
 
 function setBusy(value) {
   busy = value;
+  canvas.setAttribute('aria-busy', String(value));
+  byId('build').textContent = value ? 'Building…' : 'Generate';
   byId('open').disabled = byId('sample').disabled = byId('openProject').disabled = value;
   byId('build').disabled = byId('top').disabled = value || !byId('top').options.length;
 }
@@ -145,6 +156,8 @@ function failed(message) {
     close.onclick = () => error.remove();
     error.append(text, close);
     document.body.append(error);
+    error.setAttribute('aria-label', 'Build failed');
+    error.oncancel = () => error.remove();
     error.showModal();
     byId('export').disabled = false;
   }
@@ -169,14 +182,14 @@ function updateTree() {
     const button = document.createElement('button');
     button.textContent = localName(item, parent(item));
     button.title = item.path + ' • ' + item.type;
-    button.classList.toggle('active', item === active);
+    button.setAttribute('aria-current', String(item === active));
     let depth = 0;
     for (let ancestor = parent(item); ancestor; ancestor = parent(ancestor)) depth++;
     button.style.paddingLeft = 8 + depth * 13 + 'px';
     button.onclick = () => renderAndFit(item);
     return button;
   }));
-
+  if (filter && !byId('tree').firstElementChild) byId('tree').textContent = 'No matching instances';
 }
 
 function render(scope) {
@@ -255,27 +268,23 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
   svg = svgElement('svg', {viewBox:'0 0 ' + width + ' ' + height, role:'img', 'aria-label':scope.path}, stage);
   svg.dataset.width = width;
   svg.dataset.height = height;
-  svgElement('rect', {width, height, fill:'#0c1320'}, svg);
+  const light = document.documentElement.dataset.theme !== 'dark';
+  const paper = light ? '#fffdf4' : '#141412';
+  const ink = light ? '#0a0a09' : '#fffdf4';
+  const warning = light ? '#a52c00' : '#ffc366';
+  svgElement('rect', {width, height, fill:paper}, svg);
   const defs = svgElement('defs', {}, svg);
   const grid = svgElement('pattern', {id:'grid', width:18,height:18,patternUnits:'userSpaceOnUse'}, defs);
-  svgElement('circle', {cx:1,cy:1,r:0.8,fill:'#2a3a4e'}, grid);
+  svgElement('circle', {cx:1,cy:1,r:1,fill:light?'#87857d':'#57574d'}, grid);
   svgElement('rect', {width,height,fill:'url(#grid)'}, svg);
-  const light = document.documentElement.dataset.theme === 'light';
-  const theme = light ? {'#0c1320':'#f1f5fa','#2a3a4e':'#cad6e4','#e5effa':'#12253a',
-    '#19283a':'#ffffff','#9bb0c6':'#425671','#a4b5c8':'#425671','#c7d7e7':'#263b56','#101927':'#ffffff'} : {};
-  for (const item of svg.querySelectorAll('rect,circle')) {
-    const fill = item.getAttribute('fill');
-    if (theme[fill]) item.setAttribute('fill', theme[fill]);
-  }
-  const text = (x,y,value,options={},layer=svg) => svgElement('text', {x,y, fill:'#e5effa',
-    'font-family':'ui-monospace, Menlo, monospace','font-size':12,...options,
-    fill:theme[options.fill || '#e5effa'] || options.fill || '#e5effa'
+  const text = (x,y,value,options={},layer=svg) => svgElement('text', {x,y,fill:ink,
+    'font-family':'ui-monospace, Menlo, monospace','font-size':12,'font-weight':600,...options
   }, layer, value);
-  text(42, 37, scope.path + '  /  ' + scope.type, {'font-size':16, 'font-weight':700});
-  if (!children.length && !cells.length) text(42, height-25, 'Leaf module · port interface', {fill:'#a4b5c8'});
+  text(42, 37, scope.path === scope.type ? scope.path : scope.path + ' / ' + scope.type, {'font-size':16, 'font-weight':700});
+  if (!children.length && !cells.length) text(42, height-25, 'Leaf module · port interface', {});
 
-  const palette = light ? ['#007567','#2456a7','#815400','#7442a0','#a43950'] :
-    ['#7be4cc','#91b8ff','#edc083','#dda7f8','#f49ca8'];
+  const palette = light ? ['#ffd900','#c51e08','#1556ad','#a22763','#006350'] :
+    ['#ffd900','#ff715e','#71bdff','#ff96dc','#54ebbe'];
   const colors = new Map();
   const wireElements = new Map();
   const routeIndex = new Map();
@@ -286,6 +295,7 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
     if (record) rawByID.set(record.id, pin.signal.net);
   }
   const wireLayer = svgElement('g', {class:'wires'}, svg);
+  enableDiagramControls(true);
   byId('openSource').disabled = false;
   byId('openSource').onclick = () => {
     const route = routeIndex.get(activeSelection?.net);
@@ -294,7 +304,7 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
     else if (pin) post('sourceLocation',{module:pin.node.child?.type || scope.type,signal:pin.signal.name});
     else post('sourceLocation',{module:scope.type});
   };
-  const baseStatus = children.length + ' modules · ' + routes.length + ' routed nets · Drag to pan · Scroll to zoom';
+  const baseStatus = children.length + ' modules · ' + routes.length + ' routed nets';
   function selectWires(visible, message, selection) {
     activeSelection = selection;
     byId('isolate').disabled = !selection;
@@ -343,7 +353,7 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
     if (!event.target.closest('[data-interactive]')) clearHighlight();
   };
   for (const [index, route] of routes.entries()) {
-    const color = route.timing ? (light ? '#54657a' : '#94a4bb') : palette[index % palette.length];
+    const color = route.timing ? ink : palette[index % palette.length];
     colors.set(route.id, color);
     routeIndex.set(route.id, route);
     const group = svgElement('g', {stroke:color,fill:'none',opacity:'.82',
@@ -354,7 +364,9 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
     svgElement('title', {}, group, label + '\n' + endpoints.join(' · '));
     for (const [x1,y1,x2,y2,arrow] of route.segments) {
       const d = `M${x1} ${y1} L${x2} ${y2}`;
-      svgElement('path', {d,'stroke-width':route.width > 1 ? 2.7 : 1.5,
+      const weight = route.timing ? 1.8 : route.width > 1 ? 4 : 3;
+      if (light && color === '#ffd900') svgElement('path', {d,stroke:ink,'stroke-width':weight+2},group);
+      svgElement('path', {d,'stroke-width':weight,
         ...(route.timing ? {'stroke-dasharray':'5 3'} : {})}, group);
       svgElement('path', {d,stroke:'transparent','stroke-width':11,class:'signal-hit'}, group);
       if (arrow) {
@@ -364,7 +376,7 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
     }
     for (const [cx,cy] of route.junctions) svgElement('circle',{cx,cy,r:3,fill:color,stroke:'none'},group);
     if (route.labelAt) {
-      text(...route.labelAt,label,{fill:color,'text-anchor':'middle',stroke:theme['#0c1320'] || '#0c1320',
+      text(...route.labelAt,label,{fill:light && color === '#ffd900' ? ink : color,'text-anchor':'middle',stroke:paper,
         'stroke-width':4,'paint-order':'stroke','font-size':10,'pointer-events':'none'},group);
     }
     group.onclick = event => {
@@ -373,12 +385,13 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
     };
   }
   for (const node of nodes) {
-    const card = svgElement('rect', {x:node.x,y:node.y,width:node.width,height:node.height,rx:9,
-      fill:theme['#19283a'] || '#19283a',stroke:node.issue ? '#dc9d50' : node.child ? '#4d7294' : '#356a67',
-      'stroke-width':1.3,...(node.issue ? {'stroke-dasharray':'5 3','data-incomplete':node.issue} : {})}, svg);
+    const box = {width:node.width,height:node.height};
+    svgElement('rect', {...box,x:node.x+5,y:node.y+5,fill:ink,'pointer-events':'none'},svg);
+    const card = svgElement('rect', {...box,x:node.x,y:node.y,'data-block':node.title,
+      fill:paper,stroke:node.issue ? warning : ink,'stroke-width':3,...(node.issue ? {'stroke-dasharray':'5 3','data-incomplete':node.issue} : {})}, svg);
     if (node.issue) svgElement('title', {}, card, node.issue);
     const title = text(node.x+14,node.y+23,node.title,{'font-size':14,'font-weight':700});
-    text(node.x+14,node.y+43,node.subtitle,{fill:'#9bb0c6'});
+    text(node.x+14,node.y+43,node.subtitle,{'font-weight':400});
     if (node.child) {
       for (const target of [card,title]) {
         target.style.cursor = 'pointer';
@@ -395,12 +408,12 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
     const endpoint = (pin.node.recordPath || scope.path) + '.' + pin.signal.name;
     const issue = pin.signal.issue || issuesByEndpoint.get(endpoint);
     const color = colors.get(pin.signal.net) || '#68788b';
-    const dot = svgElement('circle',{cx:pin.x,cy:pin.y,r:issue?5:4,fill:issue?'#dc9d50':color,
-      stroke:'#101927','stroke-width':1,...(issue ? {'data-incomplete':issue} : {})},svg);
+    const dot = svgElement('rect',{x:pin.x-5,y:pin.y-5,width:10,height:10,fill:issue?warning:color,
+      stroke:ink,'stroke-width':1.6,...(issue ? {'data-incomplete':issue} : {})},svg);
     if (issue) svgElement('title', {}, dot, endpoint + ' · ' + issue);
     const name = pin.signal.name + (pin.signal.width > 1 ? ' · ' + pin.signal.width : '') +
       (pin.signal.direction === 'inout' ? ' ↔' : '');
-    const label = text(pin.x+(left?11:-11),pin.y+4,name,{'text-anchor':left?'start':'end',fill:'#c7d7e7'});
+    const label = text(pin.x+(left?11:-11),pin.y+4,name,{'text-anchor':left?'start':'end'});
     for (const target of [dot,label]) {
       target.style.cursor = 'pointer';
       target.onclick = () => {
@@ -451,7 +464,7 @@ function drawDiagram(nodes, diagram, scope, children, cells, recordByEndpoint, i
       const [x,y] = route.labelAt || [segment[0] + 5, Math.min(segment[1],segment[3]) + 12];
       const short = value.length > 24 ? value.slice(0,21) + '…' : value;
       text(x,y+13,short,{'font-size':11,'text-anchor':route.labelAt?'middle':'start',fill:light?'#185550':'#abf5df',
-        stroke:theme['#0c1320'] || '#0c1320','stroke-width':4,'paint-order':'stroke'},valueLayer);
+        stroke:paper,'stroke-width':4,'paint-order':'stroke'},valueLayer);
     }
   };
   byId('export').disabled = false;
@@ -531,12 +544,26 @@ byId('applySourceOrder').onclick = () => {
 byId('settings').onclick = () => byId('buildSettings').showModal();
 byId('openProject').onclick = () => post('openProject');
 byId('saveProject').onclick = () => post('saveProject', {top:byId('top').value, options:buildOptions()});
+function showSidebar(visible) {
+  byId('project').hidden = !visible;
+  byId('sidebar').setAttribute('aria-expanded', String(visible));
+}
+byId('sidebar').onclick = () => showSidebar(byId('project').hidden);
 byId('search').oninput = updateTree;
+byId('search').onkeydown = event => {
+  if (event.key === 'Enter') byId('tree').firstElementChild?.click();
+};
 byId('build').onclick = () => !busy && post('build', {top:byId('top').value, options:buildOptions()});
 document.addEventListener('keydown', event => {
-  if (!event.metaKey) return;
+  if (!event.metaKey || document.querySelector('dialog[open]')) return;
+  if (event.key === 'f' && !byId('search').disabled) {
+    event.preventDefault();
+    showSidebar(true);
+    byId('search').select();
+    byId('search').focus();
+  }
   const target = {o:'open', s:'saveProject', Enter:'build'}[event.key];
-  if (target && !byId(target).disabled && !document.querySelector('dialog[open]')) {
+  if (target && !byId(target).disabled) {
     event.preventDefault();
     byId(target).click();
   }
@@ -585,12 +612,13 @@ for (const [control, format] of [['exportSVG','svg'],['exportPNG','png'],['expor
 }
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
+  byId('theme').textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
   if (active) render(active);
 }
-try { applyTheme(localStorage.getItem('rtl-theme') || 'dark'); } catch {}
+try { applyTheme(localStorage.getItem('rtl-theme') || 'light'); } catch {}
 byId('theme').onclick = () => {
   const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   applyTheme(theme);
   try { localStorage.setItem('rtl-theme', theme); } catch {}
 };
-empty('See how your RTL connects', 'Open a folder or select Verilog files. You can also load the bundled control-unit example.');
+empty('Open RTL', 'Select Verilog files or a folder to start a diagram.');

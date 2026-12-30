@@ -31,10 +31,41 @@ final class App: NSObject, NSApplicationDelegate, WKScriptMessageHandler {
         main.addItem(item)
         item.submenu = NSMenu()
         item.submenu?.addItem(withTitle: "Quit RTL Scope", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        func menu(_ title: String) -> NSMenu {
+            let submenu = NSMenu(title: title)
+            main.addItem(withTitle: title, action: nil, keyEquivalent: "").submenu = submenu
+            return submenu
+        }
+        func command(_ menu: NSMenu, _ title: String, _ id: String, _ key: String) {
+            let action = menu.addItem(withTitle: title, action: #selector(viewerCommand(_:)), keyEquivalent: key)
+            action.target = self
+            action.representedObject = id
+        }
+        let file = menu("File")
+        command(file, "Open RTL…", "open", "o")
+        command(file, "Open Project…", "openProject", "O")
+        command(file, "Open Sample", "sample", "")
+        file.addItem(.separator())
+        file.addItem(withTitle: "Close Window", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        let edit = menu("Edit")
+        for (name, selector, key) in [("Undo","undo:","z"), ("Redo","redo:","Z"),
+                                      ("Cut","cut:","x"), ("Copy","copy:","c"),
+                                      ("Paste","paste:","v"), ("Select All","selectAll:","a")] {
+            edit.addItem(withTitle: name, action: NSSelectorFromString(selector), keyEquivalent: key)
+        }
+        let view = menu("View")
+        command(view, "Toggle Sidebar", "sidebar", "b")
+        command(view, "Switch Appearance", "theme", "")
+        command(view, "Build Settings…", "settings", ",")
         NSApp.mainMenu = main
         NSApp.activate(ignoringOtherApps: true)
         let page = Bundle.main.url(forResource: "viewer", withExtension: "html")!
         browser.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
+    }
+
+    @objc private func viewerCommand(_ sender: NSMenuItem) {
+        guard let id = sender.representedObject as? String else { return }
+        browser.evaluateJavaScript("if (!document.querySelector('dialog[open]')) document.getElementById('\(id)').click()")
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }

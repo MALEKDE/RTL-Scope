@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-app="${1:-../../outputs/RTLScope.app}"
+app="${1:-./RTLScope.app}"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 target="${RTL_SCOPE_TARGET:-$(uname -m)-apple-macos15.0}"
 swiftc -target "$target" -module-cache-path "${TMPDIR:-/tmp}/rtlscope-swift-cache" main.swift Sources/*.swift -o "$app/Contents/MacOS/RTLScope"
@@ -35,8 +35,8 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>CFBundleIconFile</key><string>AppIcon</string>
 <key>CFBundleName</key><string>RTL Scope</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.6.2</string>
-<key>CFBundleVersion</key><string>8</string>
+<key>CFBundleShortVersionString</key><string>1.0.0</string>
+<key>CFBundleVersion</key><string>9</string>
 <key>UTExportedTypeDeclarations</key><array><dict>
 <key>UTTypeIdentifier</key><string>dev.rtlscope.project</string>
 <key>UTTypeDescription</key><string>RTL Scope Project</string>

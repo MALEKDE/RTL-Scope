@@ -6,10 +6,10 @@ RTL Scope is a local macOS viewer for Verilog module hierarchy and connectivity.
 
 ## Use it
 
-1. Open the app and click **Sample**, or choose **Open RTL…** and select Verilog files or a directory.
+1. Open the app and click **Open Sample**, or choose **Open RTL…** and select Verilog files or a directory.
 2. Choose your top module and click **Generate**. Use **Build settings** to configure include directories, defines, and top-module parameter overrides.
 3. Drag the canvas to pan, scroll to zoom around the mouse pointer, and click **Fit** to center the full diagram. Click a wire to highlight the net and show its endpoints. Each shared net uses a trunk and marked junctions, with arrows at destination pins. Click a block to drill down. Enable **Internal logic** to include the compiler-reported operations, such as muxes and adders, in the same diagram.
-4. Click **Add…** or **Order / remove** to manage the source list. Click a source filename to preview it, or save settings with **Save Project…**.
+4. Click **Add…** or **Manage files…** to manage the source list. Click a source filename to preview it, or save settings with **Save Project…**.
 5. Use **Import VCD…** to index recorded transitions in chunks. Inspect a port, choose the correct recording if the name is ambiguous, and step between transitions. Turn on **Show values on wires** to see recorded values at the selected tick.
 6. Command-click a block or wire to open its source declaration. **Source** opens the current module or selected signal. Use **Export…** for vector SVG or raster PNG/PDF.
 
@@ -19,7 +19,7 @@ Project manifests store build settings and source paths relative to the saved ma
 
 Choose **Export… → Connectivity JSON** for a deterministic, layout-independent report. It includes each scope's drivers, loads, bidirectional endpoints, declared packed ranges, named aliases, structural constructs and warnings. The report assigns directions relative to each drawing scope, so a top-level input acts as an external driver. Adapter mappings use zero-based offsets from the right-hand (least significant) end of the original vectors. Endpoint ranges retain the Verilog declaration order. The report makes no inference about unanalyzed procedural assignments.
 
-Amber blocks or port markers signal uncertainty. Click the warning counter for details. Missing structural evidence can result from an unconnected net, virtual Icarus pins, or a procedural construct outside the parser. The Connectivity JSON is also available through `--connectivity-project path/to/design.rtlscope`.
+Dashed warning blocks or highlighted port markers signal uncertainty. Click the warning counter for details. Missing structural evidence can result from an unconnected net, virtual Icarus pins, or a procedural construct outside the parser. The Connectivity JSON is also available through `--connectivity-project path/to/design.rtlscope`.
 
 ## Build and verify
 

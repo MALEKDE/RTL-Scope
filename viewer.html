@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <title>RTL Scope</title>
@@ -8,44 +8,91 @@
 <body>
 <header>
   <h1>RTL Scope</h1>
-  <button id="open">Open RTL…</button><button id="sample">Sample</button>
-  <button id="openProject">Open Project…</button><button id="saveProject" disabled>Save Project…</button>
+  <button id="sidebar" title="Toggle sidebar" aria-label="Project sidebar" aria-controls="project" aria-expanded="true">
+    <svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" aria-hidden="true">
+      <rect x="1" y="1" width="14" height="12" rx="2"/><path d="M6 1v12"/>
+    </svg>
+  </button>
+  <button id="open" title="Open RTL (⌘O)">Open RTL…</button>
+  <button id="openProject">Open Project…</button>
+  <button id="saveProject" disabled>Save Project…</button>
   <span class="spacer"></span>
-  <label for="top">Top module</label><select id="top" disabled></select>
-  <button class="primary" id="build" disabled>Generate</button>
-  <button id="export" disabled>Export…</button>
+  <div class="controls">
+    <label for="top">Top module</label>
+    <select id="top" disabled></select>
+    <button id="settings">Build settings</button>
+    <button class="primary" id="build" title="Generate diagram (⌘Return)" disabled>Generate</button>
+    <button id="export" disabled>Export…</button>
+  </div>
 </header>
 <main>
-  <aside><h2>Hierarchy</h2><input type="search" id="search" placeholder="Find an instance" aria-label="Find an instance"><button id="settings">Build settings</button><button id="theme" aria-label="Toggle light and dark mode">Theme</button><div id="tree"></div><h2>Waveform</h2><button id="waveLoad">Import VCD…</button><button id="waveOpen" disabled>Inspect</button><label class="logic-switch"><input id="wireValues" type="checkbox" disabled> Show values on wires</label><h2>Source files</h2><button id="addSource">Add…</button><button id="editSources" disabled>Order / remove</button><ul id="files"></ul></aside>
-  <section><nav><button id="up" disabled title="Parent module">↑</button><span id="path" aria-label="Module breadcrumbs">Diagram</span><span class="spacer"></span><label class="logic-switch" title="Include compiler-reported operators inside a module"><input id="internalLogic" type="checkbox"> Internal logic</label><label class="logic-switch" title="Hide clock and reset wires"><input id="hideTiming" type="checkbox"> Hide clock/reset</label><button id="openSource" disabled title="Open the selected wire declaration or the current module source">Source</button><button id="isolate" disabled aria-pressed="false">Isolate path</button><button id="warnings" disabled>Warnings</button><button id="fit" title="Fit diagram to window">Fit</button><button id="minus" title="Zoom out">−</button><button id="scale" title="Reset zoom">100%</button><button id="plus" title="Zoom in">+</button></nav>
-  <div id="canvas"></div></section>
+  <aside id="project" aria-label="Project">
+    <h2>Hierarchy</h2>
+    <input type="search" id="search" placeholder="Find an instance" aria-label="Find an instance">
+    <div id="tree"></div>
+    <details open>
+      <summary>Source files</summary>
+      <ul id="files"></ul>
+      <button id="addSource">Add…</button>
+      <button id="editSources" disabled>Manage files…</button>
+    </details>
+    <details open>
+      <summary>Waveform</summary>
+      <button id="waveLoad">Import VCD…</button>
+      <button id="waveOpen" disabled>Inspect</button>
+      <label><input id="wireValues" type="checkbox" disabled> Show values on wires</label>
+    </details>
+  </aside>
+  <section aria-label="Diagram">
+    <nav aria-label="Diagram controls">
+      <button id="up" aria-label="Parent module" disabled title="Parent module">↑</button>
+      <span id="path" aria-label="Module breadcrumbs">Diagram</span>
+      <div class="controls">
+        <label><input id="internalLogic" type="checkbox"> Internal logic</label>
+        <label><input id="hideTiming" type="checkbox"> Hide clock/reset</label>
+        <button id="openSource" disabled title="Show RTL declaration">Source</button>
+        <button id="isolate" disabled aria-pressed="false">Isolate path</button>
+        <button id="warnings" disabled>Warnings</button>
+      </div>
+    </nav>
+    <div id="canvas"></div>
+    <div class="viewbar">
+      <button id="sample">Open Sample</button>
+      <button id="theme">Dark mode</button>
+      <span class="spacer"></span>
+      <button id="fit" title="Fit diagram to window">Fit</button>
+      <button id="minus" aria-label="Zoom out">−</button>
+      <button id="scale" aria-label="Reset zoom">100%</button>
+      <button id="plus" aria-label="Zoom in">+</button>
+    </div>
+  </section>
 </main>
-<footer id="status">Open Verilog files or load the bundled sample.</footer>
-<dialog id="buildSettings">
+<footer id="status" role="status">No project open</footer>
+<dialog id="buildSettings" aria-labelledby="buildSettingsTitle">
   <form method="dialog">
-    <h3>Build settings</h3>
+    <h3 id="buildSettingsTitle">Build settings</h3>
     <label>Include directories <textarea id="includes" placeholder="One absolute directory per line"></textarea></label>
     <label>Defines <textarea id="defines" placeholder="NAME or NAME=value, one per line"></textarea></label>
     <label>Top-module parameters <textarea id="parameters" placeholder="NAME=value, one per line"></textarea></label>
     <button class="primary">Done</button>
   </form>
 </dialog>
-<dialog id="sourcePreview">
+<dialog id="sourcePreview" aria-labelledby="sourceTitle">
   <form method="dialog"><button>Close</button></form>
   <h3 id="sourceTitle"></h3><pre id="sourceCode"></pre>
 </dialog>
-<dialog id="sourceOrder">
+<dialog id="sourceOrder" aria-labelledby="sourceOrderTitle">
   <form method="dialog"><button>Cancel</button></form>
-  <h3>Source order</h3><ol id="sourceOrderList"></ol>
+  <h3 id="sourceOrderTitle">Source order</h3><ol id="sourceOrderList"></ol>
   <button id="applySourceOrder" class="primary">Apply</button>
 </dialog>
-<dialog id="signalInspector">
+<dialog id="signalInspector" aria-labelledby="signalTitle">
   <form method="dialog"><button>Close</button></form><h3 id="signalTitle"></h3><button id="inspectWave">Inspect VCD value</button>
   <label id="traceRangeLabel">Bit or range <input id="traceRange" placeholder="Example: 15:11"></label>
   <button id="traceBits">Trace bits</button><p id="traceError" role="status"></p>
   <pre id="signalDetails"></pre>
 </dialog>
-<dialog id="waveDialog">
+<dialog id="waveDialog" aria-labelledby="waveName">
   <form method="dialog"><button>Close</button></form>
   <h3 id="waveName"></h3>
   <label>Signal <select id="waveSignal"></select></label>
@@ -53,20 +100,20 @@
   <button id="wavePrevious">Previous transition</button><button id="waveNext">Next transition</button>
   <p id="waveSummary"></p><pre id="waveLog"></pre>
 </dialog>
-<dialog id="warningDialog">
+<dialog id="warningDialog" aria-labelledby="warningTitle">
   <form method="dialog"><button>Close</button></form>
   <h3 id="warningTitle">Connectivity warnings</h3>
   <ul id="warningList"></ul>
 </dialog>
-<dialog id="waveMatchDialog">
+<dialog id="waveMatchDialog" aria-labelledby="waveMatchTitle">
   <form method="dialog"><button>Cancel</button></form>
   <h3 id="waveMatchTitle"></h3>
   <label>Recorded signal <select id="waveMatch"></select></label>
   <button id="chooseWaveMatch">Use this signal</button>
 </dialog>
-<dialog id="exportDialog">
+<dialog id="exportDialog" aria-labelledby="exportDialogTitle">
   <form method="dialog"><button>Cancel</button></form>
-  <h3>Export diagram</h3>
+  <h3 id="exportDialogTitle">Export diagram</h3>
   <button id="exportSVG">SVG</button><button id="exportPNG">PNG</button><button id="exportPDF">PDF</button>
   <button id="exportConnectivity">Connectivity JSON</button>
 </dialog>

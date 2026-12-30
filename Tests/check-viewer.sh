@@ -8,10 +8,34 @@ cat Tests/viewer-check.js layout.js layout-worker.js bit-trace.js camera.js view
 printf '\nconst sample = ' >> "$test_file"
 "$app/Contents/MacOS/RTLScope" --check Control Sample/Control.v >> "$test_file"
 cat >> "$test_file" <<'JS'
+if (!byId('fit').disabled || !byId('search').disabled) throw Error('Empty diagram controls are active');
+projectFiles({files:['empty.v'], modules:[], preferred:[]});
+if (!byId('build').disabled || canvas.firstElementChild.getAttribute('role') !== 'alert')
+  throw Error('Missing module diagnostic');
+building();
+if (canvas.getAttribute('aria-busy') !== 'true' || !byId('open').disabled) throw Error('Missing busy state');
+failed('Invalid RTL');
+if (canvas.getAttribute('aria-busy') !== 'false' || byId('open').disabled ||
+    canvas.firstElementChild.children[1].textContent !== 'Invalid RTL') throw Error('Build error recovery failed');
 showDesign(sample);
+if (byId('fit').disabled || byId('search').disabled) throw Error('Diagram controls stayed disabled');
+if (!svg.children.some(item => item.attributes['data-block'] === 'decoder' && item.attributes.fill === '#fffdf4'))
+  throw Error('Missing light diagram block');
+applyTheme('dark');
+if (!svg.children.some(item => item.attributes['data-block'] === 'decoder' && item.attributes.fill === '#141412'))
+  throw Error('Missing dark diagram block');
+applyTheme('light');
 if (active.path !== 'Control' ||
     svg.children.find(item => item.attributes.class === 'wires').children.length !== 6)
   throw Error('Unexpected sample diagram');
+byId('sidebar').onclick();
+if (!byId('project').hidden) throw Error('Sidebar did not collapse');
+byId('sidebar').onclick();
+if (byId('project').hidden) throw Error('Sidebar did not reopen');
+byId('search').value = 'decoder';
+updateTree();
+if (!byId('tree').firstElementChild?.title.includes('Control.decoder')) throw Error('Hierarchy search failed');
+byId('search').value = '';
 render(instanceIndex.get('Control.decoder'));
 if (byId('up').disabled) throw Error('Cannot navigate to parent');
 const opcode = sample.find(item => item.path === 'Control.decoder').signals.find(pin => pin.name === 'opcode');
@@ -45,7 +69,7 @@ if (!pc || pc.children.filter(item => item.tag === 'path').length < 4)
 const clock = wires.find(item => item.attributes['data-net'] === 'clk');
 if (!clock?.children.some(item => item.tag === 'circle'))
   throw Error('Clock fan-out needs a shared trunk and junctions');
-const rects = svg.children.filter(item => item.tag === 'rect' && item.attributes.rx === 9);
+const rects = svg.children.filter(item => item.tag === 'rect' && 'data-block' in item.attributes);
 for (const wire of wires) for (const segment of wire.children.filter(item => item.tag === 'path')) {
   const match = /^M([0-9]+) ([0-9]+) L([0-9]+) ([0-9]+)$/.exec(segment.attributes.d);
   if (!match) continue;
